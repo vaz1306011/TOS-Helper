@@ -37,7 +37,15 @@ struct ContentView: View {
           if selection == nil { selection = tabs.first?.id }
         }
         .navigationTitle(currentTab?.name ?? "nil title")
-        .toolbar { toolBarButtons }
+        .toolbar {
+          ToolbarItem(placement: .navigationBarTrailing) {
+            ToolbarMenuView(
+              onAdd: addTab,
+              onEdit: editCurrentTab,
+              onDelete: deleteCurrentTab
+            )
+          }
+        }
       }
     }
     .sheet(isPresented: .constant(showAddSheet)) { addTabSheet }
@@ -58,23 +66,6 @@ private extension ContentView {
         Text(tabData.name.wrappedValue)
       }
       .tag(tabData.id)
-  }
-}
-
-// MARK: - ToolBarItem
-private extension ContentView {
-  @ToolbarContentBuilder
-  var toolBarButtons: some ToolbarContent {
-    ToolbarItem(placement: .navigationBarTrailing) {
-      Menu {
-        Button(R.string.localizable.add()) { addTab() }
-        Button(R.string.localizable.edit()) { editCurrentTab() }
-        Button(R.string.localizable.delete()) { deleteCurrentTab() }
-      } label: {
-        Image(systemName: "ellipsis.circle.fill")
-          .font(.title)
-      }
-    }
   }
 }
 
