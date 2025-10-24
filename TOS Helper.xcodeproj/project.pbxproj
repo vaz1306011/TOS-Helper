@@ -38,7 +38,6 @@
 			isa = PBXGroup;
 			children = (
 				9721050C2E7A80510053D395 /* TOS Helper */,
-				976F594E2E9E12E300284A74 /* Frameworks */,
 				9721050B2E7A80510053D395 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -49,13 +48,6 @@
 				9721050A2E7A80510053D395 /* TOS Helper.app */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		976F594E2E9E12E300284A74 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */

@@ -15,9 +15,9 @@ struct EditTabView: View {
   var onCancel: () -> Void
   var onComplete: (() -> Void)?
 
-  @State private var tempGameData: GameData
+  @State var tempGameData: GameData
 
-  @State private var showCancelAlert: Bool = false
+  @State var showCancelAlert: Bool = false
   @State private var currentDetent = PresentationDetent.large
 
   // MARK: - Init
@@ -42,16 +42,15 @@ struct EditTabView: View {
         Section(header: Text(R.string.localizable.game_name())) {
           TextField(R.string.localizable.game_name(), text: $tempGameData.name)
         }
-        Section(
-          header: Text(
-            R.string.localizable.recovery_interval()
-          )
-        ) {
+        Section(header: Text(R.string.localizable.recovery_interval())) {
           TextField(
             R.string.localizable.recovery_interval(),
             value: $tempGameData.staminaManager.recoveryInterval,
             format: .number
           )
+        }
+        Section(header: Text("scheme")) {
+          TextField("XXX://", text: $tempGameData.scheme)
         }
       }
       .navigationTitle(R.string.localizable.edit_timer())
@@ -70,7 +69,7 @@ struct EditTabView: View {
             .disabled(!isNameValid() || !isRecoveryIntervalValid())
         }
         ToolbarItem(placement: .cancellationAction) {
-          Button(action: { showCancelAlert = true }) {
+          Button(action: { tryQuit() }) {
             Image(systemName: "xmark")
           }
           .confirmationDialog(
@@ -93,22 +92,10 @@ struct EditTabView: View {
     .presentationDetents([.large, .fraction(0.9)], selection: $currentDetent)
     .onChange(of: currentDetent) { _, newValue in
       if newValue == .fraction(0.9) {
-        showCancelAlert = true
+        tryQuit()
         currentDetent = .large
       }
     }
-  }
-}
-
-// MARK: - Check Logic
-private extension EditTabView {
-  func isNameValid() -> Bool {
-    !tempGameData.name.isEmpty
-  }
-
-  func isRecoveryIntervalValid() -> Bool {
-    let recoveryInterval = tempGameData.staminaManager.recoveryInterval
-    return recoveryInterval > 0 && recoveryInterval.isMultiple(of: 1)
   }
 }
 
