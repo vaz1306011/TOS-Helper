@@ -10,6 +10,7 @@
 "add_timer" = "タイマーを追加";
 "edit_timer" = "タイマーを編集";
 "confirm_delete" = "削除を確認";
+"settings" = "設定";
 
 // Game Info
 "game_name" = "ゲーム名";
@@ -39,3 +40,6 @@
 // Alert message
 "confirm_remove_changes" = "この変更を削除してもよろしいですか？";
 "discard_all_changes" = "すべての変更を破棄";
+
+// Setting
+"request_notification_permission" = "通知の許可を取得";

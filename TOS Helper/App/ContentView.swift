@@ -15,6 +15,7 @@ struct ContentView: View {
   @State private var showAddSheet: Bool = false
   @State private var editingTab: GameData?
   @State private var deletingTab: GameData?
+  @State private var showSetting: Bool = false
 
   @State private var selection: UUID? = nil
   private var currentTab: GameData? {
@@ -38,6 +39,9 @@ struct ContentView: View {
         }
         .navigationTitle(currentTab?.name ?? "nil title")
         .toolbar {
+          ToolbarItem(placement: .navigationBarLeading) {
+            SettingMenuView { showSetting = true }
+          }
           ToolbarItem(placement: .navigationBarTrailing) {
             ToolbarMenuView(
               onAdd: addTab,
@@ -45,6 +49,9 @@ struct ContentView: View {
               onDelete: deleteCurrentTab
             )
           }
+        }
+        .navigationDestination(isPresented: $showSetting) {
+          SettingTabView()
         }
       }
     }

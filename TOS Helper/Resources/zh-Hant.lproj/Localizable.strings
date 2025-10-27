@@ -10,6 +10,7 @@
 "add_timer" = "新增計時器";
 "edit_timer" = "編輯計時器";
 "confirm_delete" = "確認刪除";
+"settings" = "設定";
 
 // Game Info
 "game_name" = "遊戲名稱";
@@ -39,3 +40,6 @@
 // Alert message
 "confirm_remove_changes" = "你確定要移除此更改嗎？";
 "discard_all_changes" = "捨棄所有更動";
+
+// Setting
+"request_notification_permission" = "取得通知權限";

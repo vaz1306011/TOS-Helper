@@ -10,6 +10,7 @@
 "add_timer" = "Add Timer";
 "edit_timer" = "Edit Timer";
 "confirm_delete" = "Confirm Delete";
+"settings" = "Settings";
 
 // Game Info
 "game_name" = "Game Name";
@@ -39,3 +40,6 @@
 // Alert message
 "confirm_remove_changes" = "Are you sure you want to discard this change?";
 "discard_all_changes" = "Discard all changes";
+
+// Setting
+"request_notification_permission" = "Request notification permission";
