@@ -28,9 +28,14 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
   ) {
     let id = response.notification.request.identifier
     
-    if id == "full_stamina" {
+    if id.hasPrefix("full_stamina_") {
       // 👉 執行你要的函式
 //      StaminaManager.shared.handleFullStaminaNotification()
+    }
+
+    if id.hasPrefix("target_stamina_") {
+      // 👉 執行你要的函式
+//      StaminaManager.shared.handleTargetStaminaNotification()
     }
     
     completionHandler()

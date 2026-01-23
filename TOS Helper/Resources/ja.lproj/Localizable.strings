@@ -43,3 +43,9 @@
 
 // Setting
 "request_notification_permission" = "通知の許可を取得";
+
+// Notification
+"full_stamina_notification_title" = "スタミナが満タン";
+"full_stamina_notification_body %@" = "「%@」のスタミナが最大になりました。";
+"target_stamina_notification_title" = "目標スタミナ到達";
+"target_stamina_notification_body %@" = "「%@」の目標スタミナに到達しました。";
