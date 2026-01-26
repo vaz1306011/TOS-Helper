@@ -10,6 +10,7 @@
 "add_timer" = "Add Timer";
 "edit_timer" = "Edit Timer";
 "confirm_delete" = "Confirm Delete";
+"settings" = "Settings";
 
 // Game Info
 "game_name" = "Game Name";
@@ -17,6 +18,11 @@
 "recovery_interval" = "Recovery Interval(minute)";
 "enter_recovery_interval" = "Enter Recovery Interval";
 "confirm_delete_message %@" = "Are you sure you want to delete “%@”?";
+"external_app" = "External App";
+"external_app_picker" = "Choose App";
+"external_app_custom" = "Custom";
+"external_app_custom_placeholder" = "Enter app scheme (e.g. line://)";
+"external_app_option_tos" = "Tower of Saviors";
 
 // Stamina
 "current_stamina" = "Current Stamina";
@@ -39,3 +45,12 @@
 // Alert message
 "confirm_remove_changes" = "Are you sure you want to discard this change?";
 "discard_all_changes" = "Discard all changes";
+
+// Setting
+"request_notification_permission" = "Request notification permission";
+
+// Notification
+"full_stamina_notification_title" = "Stamina Full";
+"full_stamina_notification_body %@" = "%@ has reached max stamina.";
+"target_stamina_notification_title" = "Target Stamina Reached";
+"target_stamina_notification_body %@" = "%@ has reached target stamina.";

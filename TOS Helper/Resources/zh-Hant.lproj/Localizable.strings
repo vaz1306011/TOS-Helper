@@ -10,6 +10,7 @@
 "add_timer" = "新增計時器";
 "edit_timer" = "編輯計時器";
 "confirm_delete" = "確認刪除";
+"settings" = "設定";
 
 // Game Info
 "game_name" = "遊戲名稱";
@@ -17,6 +18,11 @@
 "recovery_interval" = "回復時間(分)";
 "enter_recovery_interval" = "輸入回復時間";
 "confirm_delete_message %@" = "確定要刪除「%@」嗎？";
+"external_app" = "外部 App";
+"external_app_picker" = "選擇 App";
+"external_app_custom" = "自訂";
+"external_app_custom_placeholder" = "輸入 App Scheme（例：line://）";
+"external_app_option_tos" = "神魔之塔";
 
 // Stamina
 "current_stamina" = "當前體力";
@@ -39,3 +45,12 @@
 // Alert message
 "confirm_remove_changes" = "你確定要移除此更改嗎？";
 "discard_all_changes" = "捨棄所有更動";
+
+// Setting
+"request_notification_permission" = "取得通知權限";
+
+// Notification
+"full_stamina_notification_title" = "體力已滿";
+"full_stamina_notification_body %@" = "「%@」體力已達最大值";
+"target_stamina_notification_title" = "目標體力已達成";
+"target_stamina_notification_body %@" = "「%@」已達目標體力";

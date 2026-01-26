@@ -10,6 +10,7 @@ import SwiftUI
 struct GameData: Identifiable, Codable, Equatable {
   var id = UUID()
   var name: String
+  var scheme: String = ""
   var staminaManager: StaminaManager
   var isCounting: Bool = false
 

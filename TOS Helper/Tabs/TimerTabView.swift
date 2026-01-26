@@ -13,7 +13,6 @@ struct TimerTabView: View {
   // MARK: - Properties
   @Binding var gameData: GameData
 
-//  @State private var isCounting: Bool = false
   @State private var timerCancellable: AnyCancellable?
   private let timer = Timer.publish(every: 1, on: .main, in: .common)
     .autoconnect()
@@ -44,20 +43,34 @@ struct TimerTabView: View {
       }
       .frame(maxWidth: .infinity, alignment: .center)
     }
-    .onAppear { handleTimer() }
+    .onAppear {
+      handleTimer()
+      refreshStaminaNotifications()
+    }
     .onChange(of: gameData.isCounting) { _, _ in
       gameData.staminaManager.setFullStaminaTime()
       gameData.staminaManager.setTargetStaminaTime()
+      refreshStaminaNotifications()
     }
     .onChange(of: gameData.staminaManager.currentStamina) { _, _ in
       gameData.staminaManager.setFullStaminaTime()
       gameData.staminaManager.setTargetStaminaTime()
+      if !gameData.isCounting {
+        refreshStaminaNotifications()
+      }
     }
     .onChange(of: gameData.staminaManager.maxStamina) { _, _ in
       gameData.staminaManager.setFullStaminaTime()
+      refreshStaminaNotifications()
     }
     .onChange(of: gameData.staminaManager.targetStamina) { _, _ in
       gameData.staminaManager.setTargetStaminaTime()
+      refreshStaminaNotifications()
+    }
+    .onChange(of: gameData.staminaManager.recoveryInterval) { _, _ in
+      gameData.staminaManager.setFullStaminaTime()
+      gameData.staminaManager.setTargetStaminaTime()
+      refreshStaminaNotifications()
     }
   }
 }
@@ -120,6 +133,45 @@ private extension TimerTabView {
     } else {
       timerCancellable?.cancel()
       timerCancellable = nil
+    }
+  }
+
+  func refreshStaminaNotifications() {
+    let notificationManager = NotificationManager.shared
+    let fullId = "full_stamina_\(gameData.id.uuidString)"
+    let targetId = "target_stamina_\(gameData.id.uuidString)"
+
+    notificationManager.cancelNotification(identifier: fullId)
+    notificationManager.cancelNotification(identifier: targetId)
+
+    guard gameData.isCounting else { return }
+
+    let now = Date()
+    let currentStamina = gameData.staminaManager.currentStamina
+    let maxStamina = gameData.staminaManager.maxStamina
+    let targetStamina = gameData.staminaManager.targetStamina
+
+    if currentStamina < maxStamina,
+       let fullTime = gameData.staminaManager.fullStaminaTime,
+       fullTime > now {
+      notificationManager.scheduleNotification(
+        at: fullTime,
+        title: R.string.localizable.full_stamina_notification_title(),
+        body: R.string.localizable.full_stamina_notification_body(gameData.name),
+        identifier: fullId
+      )
+    }
+
+    if targetStamina > currentStamina,
+       targetStamina < maxStamina,
+       let targetTime = gameData.staminaManager.targetStaminaTime,
+       targetTime > now {
+      notificationManager.scheduleNotification(
+        at: targetTime,
+        title: R.string.localizable.target_stamina_notification_title(),
+        body: R.string.localizable.target_stamina_notification_body(gameData.name),
+        identifier: targetId
+      )
     }
   }
 }

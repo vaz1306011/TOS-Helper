@@ -9,16 +9,29 @@ import RswiftResources
 import SwiftUI
 
 struct EditTabView: View {
+  private struct ExternalAppOption: Identifiable {
+    let id: String
+    let title: String
+    let link: String?
+  }
+
+  private static let customAppId = "custom"
+  private static let appOptionLinks: [(id: String, link: String)] = [
+    ("tos", "toszh://"),
+  ]
+
   // MARK: - Properties
   @Binding var gameData: GameData
   var onSave: () -> Void
   var onCancel: () -> Void
   var onComplete: (() -> Void)?
 
-  @State private var tempGameData: GameData
+  @State var tempGameData: GameData
 
-  @State private var showCancelAlert: Bool = false
+  @State var showCancelAlert: Bool = false
   @State private var currentDetent = PresentationDetent.large
+  @State private var selectedAppId: String
+  @State private var customAppLink: String
 
   // MARK: - Init
   init(
@@ -33,6 +46,38 @@ struct EditTabView: View {
     self.onComplete = onComplete
     // Proper @State initialization inside init
     self._tempGameData = State(initialValue: gameData.wrappedValue)
+    let initialLink = gameData.wrappedValue.scheme
+    if let matchedId = Self.appOptionLinks.first(where: { $0.link == initialLink })?.id {
+      self._selectedAppId = State(initialValue: matchedId)
+    } else {
+      self._selectedAppId = State(initialValue: Self.customAppId)
+    }
+    self._customAppLink = State(initialValue: initialLink)
+  }
+
+  private var appOptions: [ExternalAppOption] {
+    var options = [
+      ExternalAppOption(
+        id: Self.customAppId,
+        title: R.string.localizable.external_app_custom(),
+        link: nil
+      ),
+    ]
+    options.append(contentsOf: Self.appOptionLinks.map { option in
+      ExternalAppOption(
+        id: option.id,
+        title: titleForAppId(option.id),
+        link: option.link
+      )
+    })
+    return options
+  }
+
+  private func titleForAppId(_ id: String) -> String {
+    switch id {
+    case "tos": return R.string.localizable.external_app_option_tos()
+    default: return id
+    }
   }
 
   // MARK: - Body
@@ -42,16 +87,42 @@ struct EditTabView: View {
         Section(header: Text(R.string.localizable.game_name())) {
           TextField(R.string.localizable.game_name(), text: $tempGameData.name)
         }
-        Section(
-          header: Text(
-            R.string.localizable.recovery_interval()
-          )
-        ) {
+        Section(header: Text(R.string.localizable.recovery_interval())) {
           TextField(
             R.string.localizable.recovery_interval(),
             value: $tempGameData.staminaManager.recoveryInterval,
             format: .number
           )
+        }
+        Section(header: Text(R.string.localizable.external_app())) {
+          Picker(R.string.localizable.external_app_picker(), selection: $selectedAppId) {
+            ForEach(appOptions) { option in
+              Text(option.title).tag(option.id)
+            }
+          }
+          .onChange(of: selectedAppId) { _, newValue in
+            if let option = appOptions.first(where: { $0.id == newValue }),
+               let link = option.link
+            {
+              tempGameData.scheme = link
+            } else {
+              tempGameData.scheme = customAppLink
+            }
+          }
+
+          if selectedAppId == Self.customAppId {
+            TextField(
+              R.string.localizable.external_app_custom_placeholder(),
+              text: $customAppLink
+            )
+            .textInputAutocapitalization(.never)
+            .keyboardType(.URL)
+            .onChange(of: customAppLink) { _, newValue in
+              if selectedAppId == Self.customAppId {
+                tempGameData.scheme = newValue
+              }
+            }
+          }
         }
       }
       .navigationTitle(R.string.localizable.edit_timer())
@@ -60,6 +131,7 @@ struct EditTabView: View {
           Button {
             gameData.name = tempGameData.name
             gameData.staminaManager.recoveryInterval = tempGameData.staminaManager.recoveryInterval
+            gameData.scheme = tempGameData.scheme
             gameData.staminaManager.nextRecovery.minute = min(
               gameData.staminaManager.nextRecovery.minute,
               tempGameData.staminaManager.nextRecovery.MAX_MINUTE
@@ -70,7 +142,7 @@ struct EditTabView: View {
             .disabled(!isNameValid() || !isRecoveryIntervalValid())
         }
         ToolbarItem(placement: .cancellationAction) {
-          Button(action: { showCancelAlert = true }) {
+          Button(action: { tryQuit() }) {
             Image(systemName: "xmark")
           }
           .confirmationDialog(
@@ -93,22 +165,10 @@ struct EditTabView: View {
     .presentationDetents([.large, .fraction(0.9)], selection: $currentDetent)
     .onChange(of: currentDetent) { _, newValue in
       if newValue == .fraction(0.9) {
-        showCancelAlert = true
+        tryQuit()
         currentDetent = .large
       }
     }
-  }
-}
-
-// MARK: - Check Logic
-private extension EditTabView {
-  func isNameValid() -> Bool {
-    !tempGameData.name.isEmpty
-  }
-
-  func isRecoveryIntervalValid() -> Bool {
-    let recoveryInterval = tempGameData.staminaManager.recoveryInterval
-    return recoveryInterval > 0 && recoveryInterval.isMultiple(of: 1)
   }
 }
 
