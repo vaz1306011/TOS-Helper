@@ -18,6 +18,11 @@
 "recovery_interval" = "Recovery Interval(minute)";
 "enter_recovery_interval" = "Enter Recovery Interval";
 "confirm_delete_message %@" = "Are you sure you want to delete “%@”?";
+"external_app" = "External App";
+"external_app_picker" = "Choose App";
+"external_app_custom" = "Custom";
+"external_app_custom_placeholder" = "Enter app scheme (e.g. line://)";
+"external_app_option_tos" = "Tower of Saviors";
 
 // Stamina
 "current_stamina" = "Current Stamina";

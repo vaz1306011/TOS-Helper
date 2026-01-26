@@ -18,6 +18,11 @@
 "recovery_interval" = "回復時間(分)";
 "enter_recovery_interval" = "回復時間を入力";
 "confirm_delete_message %@" = "「%@」を削除してもよろしいですか？";
+"external_app" = "外部App";
+"external_app_picker" = "アプリを選択";
+"external_app_custom" = "カスタム";
+"external_app_custom_placeholder" = "アプリのスキームを入力（例：line://）";
+"external_app_option_tos" = "神魔の塔";
 
 // Stamina
 "current_stamina" = "現在のスタミナ";

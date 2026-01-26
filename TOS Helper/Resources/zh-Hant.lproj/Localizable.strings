@@ -18,6 +18,11 @@
 "recovery_interval" = "回復時間(分)";
 "enter_recovery_interval" = "輸入回復時間";
 "confirm_delete_message %@" = "確定要刪除「%@」嗎？";
+"external_app" = "外部 App";
+"external_app_picker" = "選擇 App";
+"external_app_custom" = "自訂";
+"external_app_custom_placeholder" = "輸入 App Scheme（例：line://）";
+"external_app_option_tos" = "神魔之塔";
 
 // Stamina
 "current_stamina" = "當前體力";

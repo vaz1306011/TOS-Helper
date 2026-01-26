@@ -9,6 +9,23 @@ import UserNotifications
 
 final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
   static let shared = NotificationDelegate()
+
+  private func extractGameId(from identifier: String) -> UUID? {
+    guard let idString = identifier.split(separator: "_").last else { return nil }
+    return UUID(uuidString: String(idString))
+  }
+
+  private func openExternalAppIfPossible(from identifier: String) {
+    guard let id = extractGameId(from: identifier) else { return }
+    let gameDataList = DataStore.share.load()
+    guard let gameData = gameDataList.first(where: { $0.id == id }) else { return }
+    let link = gameData.scheme.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !link.isEmpty else { return }
+
+    Task { @MainActor in
+      _ = await ExternalAppManager.shared.openApp(scheme: link)
+    }
+  }
   
   // App 在前景時收到通知
   func userNotificationCenter(
@@ -17,7 +34,7 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
     withCompletionHandler completionHandler:
     @escaping (UNNotificationPresentationOptions) -> Void
   ) {
-    completionHandler([.banner, .sound]) // 顯示通知
+    completionHandler([]) // 前景不顯示通知
   }
   
   // 使用者點擊通知時
@@ -28,14 +45,8 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
   ) {
     let id = response.notification.request.identifier
     
-    if id.hasPrefix("full_stamina_") {
-      // 👉 執行你要的函式
-//      StaminaManager.shared.handleFullStaminaNotification()
-    }
-
-    if id.hasPrefix("target_stamina_") {
-      // 👉 執行你要的函式
-//      StaminaManager.shared.handleTargetStaminaNotification()
+    if id.hasPrefix("full_stamina_") || id.hasPrefix("target_stamina_") {
+      openExternalAppIfPossible(from: id)
     }
     
     completionHandler()

@@ -6,9 +6,14 @@
 //
 
 import SwiftUI
+import UserNotifications
 
 @main
 struct TOS_HelperApp: App {
+  init() {
+    UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
+  }
+
   var body: some Scene {
     WindowGroup {
       ContentView()
