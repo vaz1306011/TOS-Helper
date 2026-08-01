@@ -20,17 +20,16 @@ class NotificationManager {
   }
   
   func scheduleNotification(at date: Date, title: String, body: String, identifier: String) {
+    let timeInterval = date.timeIntervalSinceNow
+    guard timeInterval > 0 else { return }
+
     let content = UNMutableNotificationContent()
     content.title = title
     content.body = body
     content.sound = .default
-    
-    let comps = Calendar.current.dateComponents(
-      [.year, .month, .day, .hour, .minute, .second],
-      from: date
-    )
-    let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
-    
+
+    let trigger = UNTimeIntervalNotificationTrigger(timeInterval: timeInterval, repeats: false)
+
     let request = UNNotificationRequest(
       identifier: identifier,
       content: content,
