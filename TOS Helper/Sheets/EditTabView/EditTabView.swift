@@ -139,7 +139,7 @@ struct EditTabView: View {
             onSave()
             onComplete?()
           } label: { Image(systemName: "checkmark") }
-            .disabled(!isNameValid() || !isRecoveryIntervalValid())
+            .disabled(!tempGameData.isNameValid || !tempGameData.isRecoveryIntervalValid)
         }
         ToolbarItem(placement: .cancellationAction) {
           Button(action: { tryQuit() }) {

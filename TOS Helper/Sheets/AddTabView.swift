@@ -38,7 +38,7 @@ struct AddTabView: View {
           } label: {
             Image(systemName: "checkmark")
           }
-          .disabled(!isNameValid() || !isRecoveryIntervalValid())
+          .disabled(!gameData.isNameValid || !gameData.isRecoveryIntervalValid)
         }
         ToolbarItem(placement: .cancellationAction) {
           Button {
@@ -48,18 +48,6 @@ struct AddTabView: View {
         }
       }
     }
-  }
-}
-
-// MARK: - Check Logic
-private extension AddTabView {
-  func isNameValid() -> Bool {
-    !gameData.name.isEmpty
-  }
-
-  func isRecoveryIntervalValid() -> Bool {
-    let recoveryInterval = gameData.staminaManager.recoveryInterval
-    return recoveryInterval > 0 && recoveryInterval.isMultiple(of: 1)
   }
 }
 

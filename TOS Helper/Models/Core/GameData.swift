@@ -20,3 +20,14 @@ struct GameData: Identifiable, Codable, Equatable {
     self.staminaManager = .init(recoveryInterval: recoveryInterval)
   }
 }
+
+// MARK: - Validation
+extension GameData {
+  var isNameValid: Bool {
+    !name.isEmpty
+  }
+
+  var isRecoveryIntervalValid: Bool {
+    staminaManager.recoveryInterval > 0
+  }
+}
