@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct StaminaManager: Codable, Equatable {
+struct StaminaManager: Codable {
   var recoveryInterval: Int { didSet { nextRecovery.MAX_MINUTE = recoveryInterval - 1 }}
 
   var currentStamina: Int = 0
@@ -26,6 +26,18 @@ struct StaminaManager: Codable, Equatable {
     nextRecovery.MAX_MINUTE = recoveryInterval - 1
     nextRecovery.minute = nextRecovery.MAX_MINUTE
     nextRecovery.second = 59
+  }
+}
+
+// MARK: - Equatable
+extension StaminaManager: Equatable {
+  static func == (lhs: StaminaManager, rhs: StaminaManager) -> Bool {
+    lhs.recoveryInterval == rhs.recoveryInterval &&
+      lhs.currentStamina == rhs.currentStamina &&
+      lhs.maxStamina == rhs.maxStamina &&
+      lhs.targetStamina == rhs.targetStamina &&
+      lhs.fullStaminaTime == rhs.fullStaminaTime &&
+      lhs.targetStaminaTime == rhs.targetStaminaTime
   }
 }
 
